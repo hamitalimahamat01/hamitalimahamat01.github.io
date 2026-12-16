@@ -10,9 +10,10 @@ module.exports = {
         line: "var(--line)",
         accent: "var(--accent)",
         onaccent: "var(--on-accent)",
+        kernel: "var(--kernel)",
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
         sans: ["var(--font-body)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },

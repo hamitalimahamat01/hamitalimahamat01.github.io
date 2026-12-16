@@ -5,9 +5,11 @@ export const profile = {
   role: "Data Scientist, vision par ordinateur",
   tagline:
     "Je construis des modèles d'IA qui analysent des images, de la donnée brute jusqu'à la démo en ligne.",
+  available: true, // mettre false pour masquer l'indication de disponibilité
+  availableText: "Disponible pour un poste ou un stage",
   location: "Yaoundé, Cameroun",
-  email: "vous@exemple.com",
-  github: "https://github.com/votre-pseudo",
+  email: "hamitalimahamat01@gmail.com",
+  github: "https://github.com/hamitalimahamat01",
   linkedin: "https://www.linkedin.com/in/votre-profil",
   cv: "/cv.pdf", // placez votre CV dans le dossier /public sous le nom cv.pdf
   about: [
@@ -17,12 +19,26 @@ export const profile = {
   ],
 };
 
+export const education = [
+  {
+    period: "2022 - 2025", // adaptez les dates
+    title: "Licence en informatique, option Data Science",
+    place: "Université de Yaoundé 1, Cameroun",
+  },
+  // Ajoutez ici un stage, une certification, une compétition Kaggle ou Zindi :
+  // { period: "2025", title: "Stage en vision par ordinateur", place: "Nom de l'entreprise" },
+];
+
 export const projects = [
   {
     title: "Détection des maladies de feuilles de cacao",
     summary:
       "Modèle YOLO qui repère les maladies sur des photos de cabosses et de feuilles prises au champ, pour aider les agriculteurs à réagir tôt.",
-    results: "mAP@50 : 0,87 sur 4 classes, 2 400 images annotées",
+    results: [
+      { label: "mAP@50", value: "0,87" },
+      { label: "classes", value: "4" },
+      { label: "images annotées", value: "2 400" },
+    ],
     stack: ["Python", "PyTorch", "YOLOv8", "OpenCV"],
     github: "https://github.com/votre-pseudo/cacao-detection",
     demo: "https://huggingface.co/spaces/votre-pseudo/cacao-detection",
@@ -32,7 +48,10 @@ export const projects = [
     title: "Classification de radiographies thoraciques",
     summary:
       "Réseau convolutif entraîné par transfert d'apprentissage pour distinguer des radiographies normales et pathologiques.",
-    results: "F1 : 0,91, rappel : 0,94",
+    results: [
+      { label: "F1", value: "0,91" },
+      { label: "rappel", value: "0,94" },
+    ],
     stack: ["Python", "TensorFlow", "scikit-learn"],
     github: "https://github.com/votre-pseudo/chest-xray",
     demo: null,
@@ -42,7 +61,7 @@ export const projects = [
     title: "Lecture automatique de documents (OCR)",
     summary:
       "Pipeline qui extrait les champs d'un document scanné et les enregistre dans une base de données.",
-    results: "Exactitude des champs : 93 %",
+    results: [{ label: "exactitude des champs", value: "93 %" }],
     stack: ["Python", "Tesseract", "FastAPI", "Docker"],
     github: "https://github.com/votre-pseudo/ocr-documents",
     demo: null,

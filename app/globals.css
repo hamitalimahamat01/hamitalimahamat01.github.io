@@ -2,76 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Palette claire */
 :root {
-  --bg: #f6f7f9;
-  --ink: #12161c;
-  --muted: #566070;
-  --line: #dde1e7;
-  --accent: #2d5bff;
+  --bg: #f3f5f9;
+  --ink: #0e1a33;
+  --muted: #55627a;
+  --line: #d8dee9;
+  --accent: #2a3fff;
   --on-accent: #ffffff;
+  --kernel: #d98a00;
+  --accent-rgb: 42, 63, 255;
+  --kernel-rgb: 217, 138, 0;
 }
+/* Palette sombre (par défaut) */
 :root[data-theme="dark"] {
-  --bg: #0d1117;
-  --ink: #e6e9ef;
-  --muted: #9aa4b2;
-  --line: #232a34;
-  --accent: #7c9bff;
-  --on-accent: #0d1117;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d1117;
-    --ink: #e6e9ef;
-    --muted: #9aa4b2;
-    --line: #232a34;
-    --accent: #7c9bff;
-    --on-accent: #0d1117;
-  }
+  --bg: #090f1f;
+  --ink: #e8ecf6;
+  --muted: #93a0b8;
+  --line: #1d2740;
+  --accent: #8ea2ff;
+  --on-accent: #090f1f;
+  --kernel: #ffc24a;
+  --accent-rgb: 142, 162, 255;
+  --kernel-rgb: 255, 194, 74;
 }
 
 html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--on-accent); }
 
-/* Le détail mémorable : le nom est « détecté » comme dans un modèle de vision */
-.detect {
-  position: relative;
-  display: inline-block;
-  padding: 0.05em 0.12em;
+/* Fondu de la grille de pixels : le texte reste lisible, la grille se révèle côté droit */
+.field-x, .field-y { width: 100%; height: 100%; }
+.field-x {
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 60%);
+  mask-image: linear-gradient(0deg, #000 0%, transparent 60%);
 }
-.detect::before {
-  content: "";
-  position: absolute;
-  inset: -6px -10px;
-  border: 2px solid var(--accent);
-  pointer-events: none;
-  animation: detect-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.field-y {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 78%, transparent 100%);
 }
-.detect::after {
-  content: attr(data-label);
-  position: absolute;
-  left: -10px;
-  bottom: calc(100% + 6px);
-  padding: 2px 8px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.78rem;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0;
-  white-space: nowrap;
-  animation: label-in 0.4s 0.7s ease-out both;
+@media (min-width: 768px) {
+  .field-x {
+    -webkit-mask-image: linear-gradient(100deg, transparent 22%, #000 72%);
+    mask-image: linear-gradient(100deg, transparent 22%, #000 72%);
+  }
 }
-@keyframes detect-in {
-  from { opacity: 0; transform: scale(1.08); }
-  to   { opacity: 1; transform: scale(1); }
-}
-@keyframes label-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
+
 @media (prefers-reduced-motion: reduce) {
-  .detect::before, .detect::after { animation: none; }
   html { scroll-behavior: auto; }
 }
