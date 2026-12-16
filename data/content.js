@@ -8,8 +8,8 @@ export const profile = {
   available: true, // mettre false pour masquer l'indication de disponibilité
   availableText: "Disponible pour un poste ou un stage",
   location: "Yaoundé, Cameroun",
-  email: "hamitalimahamat01@gmail.com",
-  github: "https://github.com/hamitalimahamat01",
+  email: "vous@exemple.com",
+  github: "https://github.com/votre-pseudo",
   linkedin: "https://www.linkedin.com/in/votre-profil",
   cv: "/cv.pdf", // placez votre CV dans le dossier /public sous le nom cv.pdf
   about: [
@@ -42,7 +42,9 @@ export const projects = [
     stack: ["Python", "PyTorch", "YOLOv8", "OpenCV"],
     github: "https://github.com/votre-pseudo/cacao-detection",
     demo: "https://huggingface.co/spaces/votre-pseudo/cacao-detection",
-    image: null, // ex. "/projets/cacao.jpg" (fichier à placer dans /public/projets)
+    // Fichier à placer dans public/projets/ (ex. une capture des détections du modèle)
+    image: "/projets/cacao.jpg",
+    imageAlt: "Détections de maladies sur des feuilles de cacao",
   },
   {
     title: "Classification de radiographies thoraciques",
@@ -55,7 +57,8 @@ export const projects = [
     stack: ["Python", "TensorFlow", "scikit-learn"],
     github: "https://github.com/votre-pseudo/chest-xray",
     demo: null,
-    image: null,
+    image: "/projets/radiographies.jpg",
+    imageAlt: "Matrice de confusion et exemples de radiographies classées",
   },
   {
     title: "Lecture automatique de documents (OCR)",
@@ -65,7 +68,41 @@ export const projects = [
     stack: ["Python", "Tesseract", "FastAPI", "Docker"],
     github: "https://github.com/votre-pseudo/ocr-documents",
     demo: null,
-    image: null,
+    image: "/projets/ocr.jpg",
+    imageAlt: "Document scanné avec les champs extraits surlignés",
+  },
+];
+
+// Événements auxquels vous avez participé (hackathons, conférences, ateliers, soutenance...).
+// Photos à placer dans public/evenements/. Ajoutez ou supprimez des entrées librement.
+export const events = [
+  {
+    title: "Hackathon IA", // exemple à remplacer
+    date: "Mars 2025",
+    place: "Yaoundé, Cameroun",
+    role: "Participant",
+    image: "/evenements/hackathon.jpg",
+  },
+  {
+    title: "Conférence sur l'intelligence artificielle", // exemple à remplacer
+    date: "Juin 2025",
+    place: "Douala, Cameroun",
+    role: "Participant",
+    image: "/evenements/conference.jpg",
+  },
+  {
+    title: "Atelier de vision par ordinateur", // exemple à remplacer
+    date: "Octobre 2024",
+    place: "Université de Yaoundé 1",
+    role: "Participant",
+    image: "/evenements/atelier.jpg",
+  },
+  {
+    title: "Soutenance de licence", // exemple à remplacer
+    date: "Juillet 2025",
+    place: "Université de Yaoundé 1",
+    role: "Présentation de mon projet",
+    image: "/evenements/soutenance.jpg",
   },
 ];
 

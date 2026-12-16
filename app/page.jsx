@@ -1,6 +1,8 @@
-import { profile, projects, skills, education } from "@/data/content";
+import { profile, projects, skills, education, events } from "@/data/content";
 import ThemeToggle from "@/components/ThemeToggle";
 import ConvField from "@/components/ConvField";
+import SafeImage from "@/components/SafeImage";
+import Gallery from "@/components/Gallery";
 
 function ExternalLink({ href, children }) {
   return (
@@ -36,8 +38,9 @@ export default function Home() {
             <span className="font-display text-2xl">{profile.name}</span>
             <nav className="flex items-center gap-6 text-sm text-muted">
               <a href="#projets" className="hover:text-ink">Projets</a>
-              <a href="#competences" className="hidden hover:text-ink sm:inline">Compétences</a>
-              <a href="#apropos" className="hidden hover:text-ink sm:inline">À propos</a>
+              <a href="#competences" className="hidden hover:text-ink md:inline">Compétences</a>
+              <a href="#evenements" className="hidden hover:text-ink md:inline">Événements</a>
+              <a href="#apropos" className="hidden hover:text-ink md:inline">À propos</a>
               <a href="#contact" className="hover:text-ink">Contact</a>
               <ThemeToggle />
             </nav>
@@ -85,11 +88,10 @@ export default function Home() {
             {projects.map((p) => (
               <article key={p.title} className="py-10 first:pt-0 last:pb-0">
                 {p.image && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <SafeImage
                     src={p.image}
-                    alt={`Aperçu du projet ${p.title}`}
-                    className="mb-6 aspect-video w-full rounded-md border border-line object-cover"
+                    alt={p.imageAlt || `Aperçu du projet ${p.title}`}
+                    className="mb-6 aspect-[2/1] w-full rounded-md border border-line object-cover"
                   />
                 )}
                 <h3 className="font-display text-3xl leading-tight">{p.title}</h3>
@@ -122,6 +124,12 @@ export default function Home() {
             ))}
           </dl>
         </Section>
+
+        {events.length > 0 && (
+          <Section id="evenements" title="Événements">
+            <Gallery events={events} />
+          </Section>
+        )}
 
         <Section id="apropos" title="À propos">
           <div className="max-w-prose space-y-4 text-lg leading-relaxed text-muted">
