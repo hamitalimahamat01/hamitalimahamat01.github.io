@@ -1,8 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-const CELL = 22; // taille d'un « pixel » en px
-
 function hash(x, y) {
   let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263)) | 0;
   h = Math.imul(h ^ (h >>> 13), 1274126177);
@@ -19,7 +17,7 @@ function field(x, y, t) {
 
 /**
  * Grille de pixels balayée par un noyau de convolution 3×3.
- * Le noyau suit votre curseur quand vous survolez l'en-tête.
+ * Le noyau suit le doigt ou le curseur ; l'animation s'arrête quand l'en-tête n'est plus visible.
  */
 export default function ConvField() {
   const ref = useRef(null);
@@ -30,10 +28,10 @@ export default function ConvField() {
     const host = canvas.closest("[data-field-host]") || canvas.parentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let w = 0, h = 0, cols = 0, rows = 0;
+    let w = 0, h = 0, cols = 0, rows = 0, cell = 22;
     let levels = [], kernelRgb = "255,194,74";
     const pointer = { x: 0, y: 0, time: -1e9 };
-    let raf = 0, last = 0;
+    let raf = 0, last = 0, visible = true;
     const start = performance.now();
 
     function readColors() {
@@ -49,11 +47,12 @@ export default function ConvField() {
       const rect = host.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = rect.width; h = rect.height;
+      cell = w < 640 ? 18 : 22; // pixels plus petits sur téléphone
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cols = Math.ceil(w / CELL);
-      rows = Math.ceil(h / CELL);
+      cols = Math.ceil(w / cell);
+      rows = Math.ceil(h / cell);
       if (reduced) draw(2);
     }
 
@@ -65,16 +64,18 @@ export default function ConvField() {
         for (let x = 0; x < cols; x++) {
           const v = field(x, y, t);
           ctx.fillStyle = levels[Math.min(15, Math.floor(v * 16))];
-          ctx.fillRect(x * CELL + 1, y * CELL + 1, CELL - 2, CELL - 2);
+          ctx.fillRect(x * cell + 1, y * cell + 1, cell - 2, cell - 2);
         }
       }
 
-      // 2. position du noyau : le curseur, sinon une trajectoire douce
+      // 2. position du noyau : le doigt / curseur, sinon une trajectoire douce
       let kx, ky;
       if (!reduced && performance.now() - pointer.time < 1800) {
         kx = pointer.x; ky = pointer.y;
       } else {
-        kx = Math.round(cols * (0.64 + 0.28 * Math.sin(t * 0.21)));
+        // En arabe (droite-à-gauche), la grille est visible à gauche
+        const bias = document.documentElement.dir === "rtl" ? 0.36 : 0.64;
+        kx = Math.round(cols * (bias + 0.28 * Math.sin(t * 0.21)));
         ky = Math.round(rows * (0.5 + 0.36 * Math.sin(t * 0.33 + 1.3)));
       }
       kx = Math.max(1, Math.min(cols - 2, kx));
@@ -85,25 +86,30 @@ export default function ConvField() {
         for (let dx = -1; dx <= 1; dx++) {
           const v = field(kx + dx, ky + dy, t);
           ctx.fillStyle = `rgba(${kernelRgb},${(0.3 + 0.6 * v).toFixed(2)})`;
-          ctx.fillRect((kx + dx) * CELL + 1, (ky + dy) * CELL + 1, CELL - 2, CELL - 2);
+          ctx.fillRect((kx + dx) * cell + 1, (ky + dy) * cell + 1, cell - 2, cell - 2);
         }
       }
       ctx.strokeStyle = `rgba(${kernelRgb},0.95)`;
       ctx.lineWidth = 1.5;
-      ctx.strokeRect((kx - 1) * CELL + 0.5, (ky - 1) * CELL + 0.5, CELL * 3 - 1, CELL * 3 - 1);
+      ctx.strokeRect((kx - 1) * cell + 0.5, (ky - 1) * cell + 0.5, cell * 3 - 1, cell * 3 - 1);
     }
 
     function frame(now) {
+      if (!visible) { raf = 0; return; } // hors écran : on économise la batterie
       raf = requestAnimationFrame(frame);
       if (now - last < 33) return; // ~30 images/s
       last = now;
       draw((now - start) / 1000);
     }
 
+    function startLoop() {
+      if (!reduced && !raf) raf = requestAnimationFrame(frame);
+    }
+
     function onMove(e) {
       const rect = canvas.getBoundingClientRect();
-      pointer.x = Math.floor((e.clientX - rect.left) / CELL);
-      pointer.y = Math.floor((e.clientY - rect.top) / CELL);
+      pointer.x = Math.floor((e.clientX - rect.left) / cell);
+      pointer.y = Math.floor((e.clientY - rect.top) / cell);
       pointer.time = performance.now();
     }
 
@@ -113,14 +119,22 @@ export default function ConvField() {
     ro.observe(host);
     const mo = new MutationObserver(() => { readColors(); if (reduced) draw(2); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) startLoop();
+    });
+    io.observe(host);
     host.addEventListener("pointermove", onMove);
-    if (!reduced) raf = requestAnimationFrame(frame);
+    host.addEventListener("pointerdown", onMove);
+    startLoop();
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       mo.disconnect();
+      io.disconnect();
       host.removeEventListener("pointermove", onMove);
+      host.removeEventListener("pointerdown", onMove);
     };
   }, []);
 
