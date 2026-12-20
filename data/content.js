@@ -87,7 +87,7 @@ export const profile = {
   name: "Hamit Ali Mahamat",
   nameAr: "حامد علي محمد", // affiché en petit sous le nom en FR et EN
   // Photo : placez un fichier carré dans /public sous le nom photo.jpg (voir les conseils)
-  photo: "/photo.jpg",
+  photo: "/profil.jpg",
   photoPosition: "center", // pour remonter le cadrage sur le visage : "center 20%"
   role: {
     fr: "Informaticien, Data Scientist",
