@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Image qui ne casse pas la page si le fichier est absent.
-export default function SafeImage({ src, alt, className, fallback = null, onFail }) {
+export default function SafeImage({ src, alt, className, style, eager = false, fallback = null, onFail }) {
   const ref = useRef(null);
   const [failed, setFailed] = useState(false);
 
@@ -19,5 +19,18 @@ export default function SafeImage({ src, alt, className, fallback = null, onFail
   }, [src]);
 
   if (failed) return fallback;
-  return <img ref={ref} src={src} alt={alt} loading="lazy" className={className} onError={fail} />;
+  return (
+    <img
+      ref={ref}
+      src={src}
+      alt={alt}
+      style={style}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      className={className}
+      onError={fail}
+    />
+  );
 }
+
+

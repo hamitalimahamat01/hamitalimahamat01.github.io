@@ -1,9 +1,8 @@
 // ✏️ TOUT votre contenu se modifie ICI.
 //
-// Comment ça marche :
 //  - Un texte à traduire s'écrit { fr: "...", en: "...", ar: "..." }
 //  - Un texte identique dans toutes les langues s'écrit simplement "..."
-//  - Remplacez les textes d'exemple par les vôtres. Faites relire l'arabe par un locuteur natif si possible.
+//  - Si une langue manque, le français s'affiche à la place.
 
 export const LANGS = ["fr", "en", "ar"];
 
@@ -25,6 +24,11 @@ export const ui = {
     code: "Code sur GitHub",
     demo: "Essayer la démo",
     preview: "Aperçu du projet",
+    dataset: "Données",
+    allRepos: "Tous mes dépôts sur GitHub",
+    approachTitle: "Ma démarche",
+    educationTitle: "Parcours",
+    photoAlt: "Photo de",
     contactIntro: "Un poste, un stage, un projet ? Écrivez-moi.",
     caption: "convolution 3×3, pas 1",
     enlarge: "Agrandir la photo",
@@ -41,6 +45,11 @@ export const ui = {
     code: "Code on GitHub",
     demo: "Try the demo",
     preview: "Preview of the project",
+    dataset: "Data",
+    allRepos: "All my repositories on GitHub",
+    approachTitle: "My approach",
+    educationTitle: "Background",
+    photoAlt: "Photo of",
     contactIntro: "A job, an internship, a project? Get in touch.",
     caption: "3×3 convolution, stride 1",
     enlarge: "Enlarge photo",
@@ -57,6 +66,11 @@ export const ui = {
     code: "الشيفرة على GitHub",
     demo: "جرّب العرض التجريبي",
     preview: "معاينة المشروع",
+    dataset: "البيانات",
+    allRepos: "جميع مستودعاتي على GitHub",
+    approachTitle: "منهجي في العمل",
+    educationTitle: "المسار",
+    photoAlt: "صورة",
     contactIntro: "وظيفة، تدريب، مشروع؟ راسلني.",
     caption: "التفاف 3×3، خطوة 1",
     enlarge: "تكبير الصورة",
@@ -71,16 +85,24 @@ export const ui = {
 /* ---------- Profil ---------- */
 export const profile = {
   name: "Hamit Ali Mahamat",
-  nameAr: "حامد علي محمد", // votre nom écrit en arabe (affiché en petit sous le nom en FR et EN)
+  nameAr: "حامد علي محمد", // affiché en petit sous le nom en FR et EN
+  // Photo : placez un fichier carré dans /public sous le nom photo.jpg (voir les conseils)
+  photo: "/photo.jpg",
+  photoPosition: "center", // pour remonter le cadrage sur le visage : "center 20%"
   role: {
-    fr: "Data Scientist, vision par ordinateur",
-    en: "Data Scientist, Computer Vision",
-    ar: "عالم بيانات، متخصص في الرؤية الحاسوبية",
+    fr: "Informaticien, Data Scientist",
+    en: "Computer Scientist, Data Scientist",
+    ar: "مختص في المعلوماتية وعلم البيانات",
   },
   tagline: {
-    fr: "Je construis des modèles d'IA qui analysent des images, de la donnée brute jusqu'à la démo en ligne.",
-    en: "I build AI models that analyze images, from raw data to a live online demo.",
-    ar: "أبني نماذج ذكاء اصطناعي تحلّل الصور، من البيانات الخام إلى عرض تجريبي على الإنترنت.",
+    fr: "Je transforme les données en décisions : analyse, modèles prédictifs et vision par ordinateur, de la donnée brute jusqu'au déploiement.",
+    en: "I turn data into decisions: analysis, predictive models and computer vision, from raw data all the way to deployment.",
+    ar: "أحوّل البيانات إلى قرارات: تحليل ونماذج تنبؤية ورؤية حاسوبية، من البيانات الخام إلى النشر.",
+  },
+  focus: {
+    fr: ["Analyse de données", "Machine learning", "Vision par ordinateur"],
+    en: ["Data analysis", "Machine learning", "Computer vision"],
+    ar: ["تحليل البيانات", "تعلّم الآلة", "الرؤية الحاسوبية"],
   },
   available: true, // mettre false pour masquer l'indication de disponibilité
   availableText: {
@@ -89,37 +111,74 @@ export const profile = {
     ar: "متاح لوظيفة أو تدريب",
   },
   location: {
-    fr: "Yaoundé, Cameroun",
-    en: "Yaoundé, Cameroon",
-    ar: "ياوندي، الكاميرون",
+    fr: "N'Djamena, Tchad",
+    en: "N'Djamena, Chad",
+    ar: "انجمينا، تشاد",
   },
-  email: "vous@exemple.com",
-  github: "https://github.com/votre-pseudo",
-  linkedin: "https://www.linkedin.com/in/votre-profil",
+  email: "hamitalimahamat01@gmail.com",
+  github: "https://github.com/hamitalimahamat01",
+  linkedin: "https://www.linkedin.com/in/hamit-ali-mahamat-716960258",
   // CV dans /public. Un seul fichier : "/cv.pdf"  ou un par langue : { fr: "/cv-fr.pdf", en: "/cv-en.pdf", ar: "/cv-fr.pdf" }
   cv: "/cv.pdf",
   about: {
     fr: [
-      "Licencié en informatique, option Data Science, de l'Université de Yaoundé 1. Je m'intéresse à l'intelligence artificielle et plus particulièrement à la vision par ordinateur.",
-      "Je cherche un poste ou un stage où appliquer l'IA à des problèmes concrets, en particulier en Afrique : agriculture, santé, infrastructures.",
-      "Écrivez 2 ou 3 phrases sur ce qui vous motive et ce que vous cherchez.",
+      "Informaticien, titulaire d'une licence en informatique option Data Science de l'Université de Yaoundé 1. J'aime transformer les données en décisions : les explorer, les modéliser, puis rendre le résultat utilisable.",
+      "Je m'intéresse particulièrement à l'intelligence artificielle et à la vision par ordinateur, avec l'envie d'appliquer ces méthodes à des problèmes concrets, notamment en Afrique : agriculture, santé, infrastructures.",
+      "Je recherche un poste ou un stage en data science où apprendre auprès d'une équipe, contribuer à des projets réels et continuer à progresser.",
     ],
     en: [
-      "Bachelor's graduate in computer science, Data Science track, from the University of Yaoundé 1. I'm passionate about artificial intelligence, and computer vision in particular.",
-      "I'm looking for a job or internship where I can apply AI to real-world problems, especially in Africa: agriculture, healthcare, infrastructure.",
-      "Write 2 or 3 sentences about what drives you and what you're looking for.",
+      "Computer scientist with a bachelor's degree in computer science, Data Science track, from the University of Yaoundé 1. I enjoy turning data into decisions: exploring it, modeling it, then making the result usable.",
+      "I'm especially interested in artificial intelligence and computer vision, and I want to apply these methods to real-world problems, notably in Africa: agriculture, healthcare, infrastructure.",
+      "I'm looking for a data science job or internship where I can learn from a team, contribute to real projects and keep growing.",
     ],
     ar: [
-      "خرّيج ليسانس في علوم الحاسوب، تخصص علم البيانات، من جامعة ياوندي 1. أهتمّ بالذكاء الاصطناعي، وبالرؤية الحاسوبية على وجه الخصوص.",
-      "أبحث عن وظيفة أو تدريب أطبّق فيه الذكاء الاصطناعي على مشكلات واقعية، خاصة في إفريقيا: الزراعة والصحة والبنية التحتية.",
-      "اكتب جملتين أو ثلاث عمّا يحفّزك وعمّا تبحث عنه.",
+      "مختص في المعلوماتية، حاصل على ليسانس في علوم الحاسوب تخصص علم البيانات من جامعة ياوندي 1. أحب تحويل البيانات إلى قرارات: استكشافها ونمذجتها ثم جعل النتيجة قابلة للاستخدام.",
+      "أهتم بصفة خاصة بالذكاء الاصطناعي والرؤية الحاسوبية، وأرغب في تطبيق هذه الأساليب على مشكلات واقعية، خاصة في إفريقيا: الزراعة والصحة والبنية التحتية.",
+      "أبحث عن وظيفة أو تدريب في علم البيانات أتعلّم فيه من فريق، وأساهم في مشاريع حقيقية، وأواصل التطور.",
     ],
   },
 };
 
+/* ---------- Ma démarche ---------- */
+export const approach = [
+  {
+    title: { fr: "Comprendre le problème", en: "Understand the problem", ar: "فهم المشكلة" },
+    text: {
+      fr: "Partir de la question à résoudre avant de choisir un modèle : objectif, contraintes, mesure du succès.",
+      en: "Start from the question to answer before picking a model: goal, constraints, how success is measured.",
+      ar: "أنطلق من السؤال المطلوب الإجابة عنه قبل اختيار النموذج: الهدف، والقيود، ومعيار النجاح.",
+    },
+  },
+  {
+    title: { fr: "Préparer la donnée", en: "Prepare the data", ar: "تحضير البيانات" },
+    text: {
+      fr: "Nettoyer, explorer et visualiser pour comprendre ce que les données disent vraiment, et ce qu'elles cachent.",
+      en: "Clean, explore and visualize to understand what the data really says, and what it hides.",
+      ar: "تنظيف البيانات واستكشافها وتصويرها لفهم ما تقوله فعلًا وما تُخفيه.",
+    },
+  },
+  {
+    title: { fr: "Modéliser et évaluer", en: "Model and evaluate", ar: "النمذجة والتقييم" },
+    text: {
+      fr: "Comparer des modèles simples et avancés avec des métriques adaptées et une validation rigoureuse, pour éviter le surapprentissage.",
+      en: "Compare simple and advanced models with suitable metrics and rigorous validation, to avoid overfitting.",
+      ar: "مقارنة نماذج بسيطة ومتقدمة بمقاييس مناسبة وتحقق صارم، لتفادي الإفراط في التعلّم.",
+    },
+  },
+  {
+    title: { fr: "Déployer et documenter", en: "Deploy and document", ar: "النشر والتوثيق" },
+    text: {
+      fr: "Rendre le résultat utilisable : API, démo en ligne, code reproductible et README clair.",
+      en: "Make the result usable: API, online demo, reproducible code and a clear README.",
+      ar: "جعل النتيجة قابلة للاستخدام: واجهة برمجية، وعرض تجريبي، وشيفرة قابلة لإعادة الإنتاج، وملف README واضح.",
+    },
+  },
+];
+
+/* ---------- Parcours ---------- */
 export const education = [
   {
-    period: "2022 - 2025", // adaptez les dates
+    period: "2022 - 2025", // ⚠️ vérifiez vos vraies dates
     title: {
       fr: "Licence en informatique, option Data Science",
       en: "Bachelor's degree in Computer Science, Data Science track",
@@ -130,12 +189,17 @@ export const education = [
       en: "University of Yaoundé 1, Cameroon",
       ar: "جامعة ياوندي 1، الكاميرون",
     },
+    // Facultatif : sujet de votre mémoire ou de votre projet de fin d'études
+    // description: { fr: "...", en: "...", ar: "..." },
   },
   // Ajoutez ici un stage, une certification, une compétition Kaggle ou Zindi :
   // { period: "2025", title: { fr: "...", en: "...", ar: "..." }, place: { fr: "...", en: "...", ar: "..." } },
 ];
 
 /* ---------- Projets (images dans public/projets/) ---------- */
+// ⚠️ EXEMPLES À REMPLACER PAR VOS VRAIS PROJETS. Ne publiez que ce que vous avez réellement réalisé.
+// Champs facultatifs : dataset, results, github, demo, image. Un champ absent ou vide n'est simplement pas affiché.
+// Pour masquer toute la section : export const projects = [];
 export const projects = [
   {
     title: {
@@ -144,18 +208,16 @@ export const projects = [
       ar: "الكشف عن أمراض أوراق الكاكاو",
     },
     summary: {
-      fr: "Modèle YOLO qui repère les maladies sur des photos de cabosses et de feuilles prises au champ, pour aider les agriculteurs à réagir tôt.",
-      en: "A YOLO model that spots diseases on photos of pods and leaves taken in the field, helping farmers act early.",
-      ar: "نموذج YOLO يرصد الأمراض في صور ثمار وأوراق الكاكاو الملتقطة في الحقل، لمساعدة المزارعين على التدخل مبكرًا.",
+      fr: "Modèle de détection d'objets qui repère les maladies sur des photos de feuilles prises au champ, pour aider les agriculteurs à réagir tôt.",
+      en: "An object detection model that spots diseases on field photos of leaves, helping farmers act early.",
+      ar: "نموذج كشف عن الكائنات يرصد الأمراض في صور الأوراق الملتقطة في الحقل، لمساعدة المزارعين على التدخل مبكرًا.",
     },
-    results: [
-      { label: "mAP@50", value: n("0,87", "0.87") },
-      { label: { fr: "classes", en: "classes", ar: "الفئات" }, value: "4" },
-      { label: { fr: "images annotées", en: "annotated images", ar: "الصور الموسومة" }, value: n("2 400", "2,400") },
-    ],
-    stack: ["Python", "PyTorch", "YOLOv8", "OpenCV"],
-    github: "https://github.com/votre-pseudo/cacao-detection",
-    demo: "https://huggingface.co/spaces/votre-pseudo/cacao-detection",
+    // dataset: { fr: "Nom et taille du jeu de données", en: "...", ar: "..." },
+    // results: [{ label: "mAP@50", value: n("0,87", "0.87") }],  // vos VRAIS résultats
+    results: [],
+    stack: ["Python", "PyTorch", "YOLO", "OpenCV"],
+    github: null, // ex. "https://github.com/hamitalimahamat01/nom-du-depot"
+    demo: null,   // ex. "https://huggingface.co/spaces/..."
     image: "/projets/cacao.jpg",
     imageAlt: {
       fr: "Détections de maladies sur des feuilles de cacao",
@@ -174,12 +236,9 @@ export const projects = [
       en: "A convolutional network trained with transfer learning to tell normal and pathological radiographs apart.",
       ar: "شبكة التفافية دُرّبت بالتعلّم بالنقل للتمييز بين الأشعة الطبيعية والمرضية.",
     },
-    results: [
-      { label: "F1", value: n("0,91", "0.91") },
-      { label: { fr: "rappel", en: "recall", ar: "الاستدعاء" }, value: n("0,94", "0.94") },
-    ],
+    results: [],
     stack: ["Python", "TensorFlow", "scikit-learn"],
-    github: "https://github.com/votre-pseudo/chest-xray",
+    github: null,
     demo: null,
     image: "/projets/radiographies.jpg",
     imageAlt: {
@@ -199,14 +258,9 @@ export const projects = [
       en: "A pipeline that extracts the fields of a scanned document and stores them in a database.",
       ar: "مسار معالجة يستخرج حقول وثيقة ممسوحة ضوئيًا ويحفظها في قاعدة بيانات.",
     },
-    results: [
-      {
-        label: { fr: "exactitude des champs", en: "field accuracy", ar: "دقة الحقول" },
-        value: { fr: "93 %", en: "93%", ar: "93%" },
-      },
-    ],
+    results: [],
     stack: ["Python", "Tesseract", "FastAPI", "Docker"],
-    github: "https://github.com/votre-pseudo/ocr-documents",
+    github: null,
     demo: null,
     image: "/projets/ocr.jpg",
     imageAlt: {
@@ -218,78 +272,55 @@ export const projects = [
 ];
 
 /* ---------- Événements (photos dans public/evenements/) ---------- */
-export const events = [
-  {
-    title: { fr: "Hackathon IA", en: "AI Hackathon", ar: "هاكاثون الذكاء الاصطناعي" },
-    date: { fr: "Mars 2025", en: "March 2025", ar: "مارس 2025" },
-    place: { fr: "Yaoundé, Cameroun", en: "Yaoundé, Cameroon", ar: "ياوندي، الكاميرون" },
-    role: { fr: "Participant", en: "Participant", ar: "مشارك" },
-    image: "/evenements/hackathon.jpg",
-  },
-  {
-    title: {
-      fr: "Conférence sur l'intelligence artificielle",
-      en: "Artificial intelligence conference",
-      ar: "مؤتمر الذكاء الاصطناعي",
-    },
-    date: { fr: "Juin 2025", en: "June 2025", ar: "يونيو 2025" },
-    place: { fr: "Douala, Cameroun", en: "Douala, Cameroon", ar: "دوالا، الكاميرون" },
-    role: { fr: "Participant", en: "Participant", ar: "مشارك" },
-    image: "/evenements/conference.jpg",
-  },
-  {
-    title: {
-      fr: "Atelier de vision par ordinateur",
-      en: "Computer vision workshop",
-      ar: "ورشة الرؤية الحاسوبية",
-    },
-    date: { fr: "Octobre 2024", en: "October 2024", ar: "أكتوبر 2024" },
-    place: { fr: "Université de Yaoundé 1", en: "University of Yaoundé 1", ar: "جامعة ياوندي 1" },
-    role: { fr: "Participant", en: "Participant", ar: "مشارك" },
-    image: "/evenements/atelier.jpg",
-  },
-  {
-    title: {
-      fr: "Soutenance de licence",
-      en: "Bachelor's thesis defense",
-      ar: "مناقشة مشروع التخرج",
-    },
-    date: { fr: "Juillet 2025", en: "July 2025", ar: "يوليو 2025" },
-    place: { fr: "Université de Yaoundé 1", en: "University of Yaoundé 1", ar: "جامعة ياوندي 1" },
-    role: {
-      fr: "Présentation de mon projet",
-      en: "Presenting my project",
-      ar: "عرض مشروعي",
-    },
-    image: "/evenements/soutenance.jpg",
-  },
-];
+// Liste vide = la section est masquée. Ajoutez ici vos VRAIS événements (hackathon, conférence, atelier...).
+// Modèle à copier, décommenter et adapter :
+//
+// {
+//   title: { fr: "Nom de l'événement", en: "Event name", ar: "اسم الفعالية" },
+//   date: { fr: "Mars 2026", en: "March 2026", ar: "مارس 2026" },
+//   place: { fr: "N'Djamena, Tchad", en: "N'Djamena, Chad", ar: "انجمينا، تشاد" },
+//   role: { fr: "Participant", en: "Participant", ar: "مشارك" },
+//   image: "/evenements/nom-du-fichier.jpg",
+// },
+export const events = [];
 
-/* ---------- Compétences ---------- */
+/* ---------- Compétences (adaptez à votre vrai niveau) ---------- */
 export const skills = [
+  {
+    group: { fr: "Analyse de données", en: "Data analysis", ar: "تحليل البيانات" },
+    items: ["Python", "Pandas", "NumPy", "SQL", "Matplotlib", "Seaborn"],
+  },
+  {
+    group: { fr: "Machine learning", en: "Machine learning", ar: "تعلّم الآلة" },
+    items: [
+      "scikit-learn",
+      "PyTorch",
+      "TensorFlow",
+      { fr: "Validation croisée", en: "Cross-validation", ar: "التحقق المتقاطع" },
+      { fr: "Ingénierie des variables", en: "Feature engineering", ar: "هندسة الخصائص" },
+    ],
+  },
   {
     group: { fr: "Vision par ordinateur", en: "Computer vision", ar: "الرؤية الحاسوبية" },
     items: [
       "OpenCV",
       "YOLO",
+      { fr: "Classification d'images", en: "Image classification", ar: "تصنيف الصور" },
+      { fr: "Détection d'objets", en: "Object detection", ar: "كشف الكائنات" },
       { fr: "Segmentation", en: "Segmentation", ar: "التجزئة" },
       { fr: "Transfert d'apprentissage", en: "Transfer learning", ar: "التعلّم بالنقل" },
     ],
   },
   {
-    group: { fr: "Machine learning", en: "Machine learning", ar: "تعلّم الآلة" },
-    items: ["Python", "PyTorch", "TensorFlow", "scikit-learn", "Pandas", "NumPy"],
-  },
-  {
-    group: { fr: "Données et déploiement", en: "Data and deployment", ar: "البيانات والنشر" },
-    items: ["SQL", "Git", "Docker", "FastAPI", "Hugging Face Spaces", "Streamlit"],
+    group: { fr: "Outils et déploiement", en: "Tools and deployment", ar: "الأدوات والنشر" },
+    items: ["Git", "GitHub", "Docker", "FastAPI", "Streamlit", "Hugging Face Spaces", "Jupyter", "Linux"],
   },
   {
     group: { fr: "Langues", en: "Languages", ar: "اللغات" },
     items: [
       { fr: "Français", en: "French", ar: "الفرنسية" },
+      { fr: "Arabe", en: "Arabic", ar: "العربية" },
       { fr: "Anglais", en: "English", ar: "الإنجليزية" },
-      // Ajoutez l'arabe si vous le parlez : { fr: "Arabe", en: "Arabic", ar: "العربية" },
     ],
   },
 ];
