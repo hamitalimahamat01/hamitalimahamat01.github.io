@@ -5,6 +5,7 @@
 /* Palette claire */
 :root {
   --bg: #f3f5f9;
+  --surface: #ffffff;
   --ink: #0e1a33;
   --muted: #55627a;
   --line: #d8dee9;
@@ -17,6 +18,7 @@
 /* Palette sombre (par défaut) */
 :root[data-theme="dark"] {
   --bg: #090f1f;
+  --surface: #0e1630;
   --ink: #e8ecf6;
   --muted: #93a0b8;
   --line: #1d2740;
@@ -45,8 +47,35 @@ body { background: var(--bg); color: var(--ink); }
 }
 
 /* Hauteur du hero (svh = tient compte de la barre d'adresse des mobiles) */
-.hero-h { min-height: 78vh; }
-@supports (height: 1svh) { .hero-h { min-height: 78svh; } }
+.hero-h { min-height: min(44rem, 80vh); }
+@supports (height: 1svh) { .hero-h { min-height: min(44rem, 80svh); } }
+
+/* Barre de navigation : verre dépoli quand le navigateur le permet */
+.header-bar { background: var(--bg); }
+@supports (backdrop-filter: blur(1px)) and (background: color-mix(in srgb, red, blue)) {
+  .header-bar {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+/* Motif de pixels : sert d'image de remplacement pour les projets */
+.pixel-bg {
+  background-color: var(--line);
+  background-image:
+    linear-gradient(rgba(var(--accent-rgb), 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.2) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Apparition douce au défilement (ajoutée par le script, jamais nécessaire pour lire la page) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in { opacity: 1; transform: none; }
 
 /* Barre de navigation défilante sur mobile, sans barre visible */
 .no-scrollbar { scrollbar-width: none; }
@@ -80,4 +109,5 @@ body { background: var(--bg); color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }

@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import { profile, projects, skills, education, events, approach, tr } from "@/data/content";
 import ThemeToggle from "@/components/ThemeToggle";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -7,39 +8,145 @@ import ConvField from "@/components/ConvField";
 import SafeImage from "@/components/SafeImage";
 import Gallery from "@/components/Gallery";
 import Avatar from "@/components/Avatar";
+import {
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+  DownloadIcon,
+  CopyIcon,
+  CheckIcon,
+  ArrowUpIcon,
+} from "@/components/Icons";
 
-function ExternalLink({ href, children }) {
+const btn =
+  "inline-flex items-center justify-center gap-2 rounded-md border border-line px-4 py-2.5 text-sm font-medium hover:border-accent";
+const btnPrimary =
+  "inline-flex items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-onaccent hover:opacity-90";
+const iconBtn =
+  "flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted hover:border-accent hover:text-ink";
+
+function Section({ id, title, intro, wide = false, children }) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="underline decoration-accent decoration-1 underline-offset-4 hover:decoration-2"
-    >
-      {children}
-    </a>
+    <section id={id} className="scroll-mt-20 border-t border-line py-14 sm:py-20">
+      {wide ? (
+        <div>
+          <div data-reveal className="max-w-2xl">
+            <h2 className="font-display text-4xl sm:text-5xl">{title}</h2>
+            {intro && <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{intro}</p>}
+          </div>
+          <div className="mt-10 sm:mt-12">{children}</div>
+        </div>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-[12rem_1fr] md:gap-12">
+          <h2 className="font-display text-3xl sm:text-4xl md:sticky md:top-24 md:self-start">{title}</h2>
+          <div data-reveal className="min-w-0">{children}</div>
+        </div>
+      )}
+    </section>
   );
 }
 
-function Section({ id, title, children }) {
+function ProjectCard({ p, featured, lang, t }) {
+  const title = tr(p.title, lang);
+  const results = p.results || [];
   return (
-    <section id={id} className="scroll-mt-4 border-t border-line py-14 sm:py-20">
-      <div className="grid gap-6 md:grid-cols-[12rem_1fr] md:gap-12">
-        <h2 className="font-display text-3xl sm:text-4xl md:sticky md:top-8 md:self-start">{title}</h2>
-        <div className="min-w-0">{children}</div>
+    <article
+      className={`group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition duration-300 hover:border-accent hover:shadow-xl motion-safe:hover:-translate-y-1 ${
+        featured ? "lg:grid lg:grid-cols-2" : ""
+      }`}
+    >
+      <div className={`relative aspect-[16/9] overflow-hidden ${featured ? "lg:aspect-auto lg:min-h-[22rem]" : ""}`}>
+        <div className="pixel-bg absolute inset-0" aria-hidden="true" />
+        {p.image && (
+          <SafeImage
+            src={p.image}
+            alt={tr(p.imageAlt, lang) || `${t.preview} ${title}`}
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
+          />
+        )}
       </div>
-    </section>
+
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="font-display text-2xl leading-tight sm:text-3xl">{title}</h3>
+        <p className="mt-3 leading-relaxed text-muted">{tr(p.summary, lang)}</p>
+
+        {p.dataset && (
+          <p className="mt-4 text-sm">
+            <span className="text-muted">{t.dataset} : </span>
+            {tr(p.dataset, lang)}
+          </p>
+        )}
+
+        {results.length > 0 && (
+          <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 font-mono text-sm">
+            {results.map((r, j) => (
+              <div key={j} className="flex gap-2">
+                <dt className="text-muted">{tr(r.label, lang)}</dt>
+                <dd className="font-medium">{tr(r.value, lang)}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {p.stack.map((s) => (
+            <li key={s} className="rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted">
+              {s}
+            </li>
+          ))}
+        </ul>
+
+        {(p.github || p.demo) && (
+          <div className="mt-auto flex flex-wrap gap-3 pt-6">
+            {p.github && (
+              <a href={p.github} target="_blank" rel="noopener noreferrer" className={btn}>
+                <GitHubIcon size={16} />
+                {t.code}
+              </a>
+            )}
+            {p.demo && (
+              <a href={p.demo} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
+                {t.demo}
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function CopyEmail({ email, t }) {
+  const [done, setDone] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setDone(true);
+      setTimeout(() => setDone(false), 2000);
+    } catch (e) {}
+  }
+
+  return (
+    <button type="button" onClick={copy} className={btn}>
+      {done ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+      <span aria-live="polite">{done ? t.copied : t.copyEmail}</span>
+    </button>
   );
 }
 
 export default function Home() {
   const { lang, t } = useLang();
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+
   const isAr = lang === "ar";
   const sep = isAr ? "، " : ", ";
   const name = isAr && profile.nameAr ? profile.nameAr : profile.name;
   const about = tr(profile.about, lang);
   const focus = tr(profile.focus, lang) || [];
   const hasProjects = projects.length > 0;
+  const featuredFirst = projects.length % 2 === 1;
 
   const nav = [
     ...(hasProjects ? [["projets", t.nav.projects]] : []),
@@ -49,37 +156,105 @@ export default function Home() {
     ["contact", t.nav.contact],
   ];
 
+  // Ombre de la barre de navigation + retour à « aucune section active » en haut de page
+  useEffect(() => {
+    function onScroll() {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (y < 300) setActive("");
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Section active dans le menu
+  useEffect(() => {
+    const ids = ["projets", "competences", "evenements", "apropos", "contact"];
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      },
+      { rootMargin: "-35% 0px -60% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  // Apparition douce des blocs situés plus bas que l'écran.
+  // Sans JavaScript, ou si l'utilisateur réduit les animations, tout reste visible.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        el.classList.add("reveal");
+        io.observe(el);
+      }
+    });
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <>
+    <div id="top">
+      <header
+        className={`header-bar z-40 border-b transition-colors md:sticky md:top-0 ${
+          scrolled ? "border-line" : "border-transparent"
+        }`}
+      >
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+          <a href="#top" className="flex min-w-0 items-center gap-3">
+            <Avatar
+              src={profile.photo}
+              name={profile.name}
+              position={profile.photoPosition}
+              className="h-9 w-9 text-sm"
+            />
+            <span className="truncate font-display text-xl sm:text-2xl">{name}</span>
+          </a>
+
+          <nav
+            aria-label={t.navAria}
+            className="no-scrollbar order-last flex w-full gap-6 overflow-x-auto whitespace-nowrap text-sm md:order-none md:w-auto"
+          >
+            {nav.map(([id, label]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={active === id ? "true" : undefined}
+                className={`border-b-2 py-2 ${
+                  active === id ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"
+                }`}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
+
       <div data-field-host className="relative isolate overflow-hidden">
         <ConvField />
         <div className="wrap">
-          <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 sm:py-6">
-            <span className="flex min-w-0 items-center gap-3">
-              <Avatar
-                src={profile.photo}
-                name={profile.name}
-                position={profile.photoPosition}
-                className="h-10 w-10 text-sm"
-              />
-              <span className="truncate font-display text-xl sm:text-2xl">{name}</span>
-            </span>
-
-            <nav className="no-scrollbar order-last flex w-full gap-6 overflow-x-auto whitespace-nowrap text-sm text-muted md:order-none md:w-auto">
-              {nav.map(([id, label]) => (
-                <a key={id} href={`#${id}`} className="py-2 hover:text-ink">
-                  {label}
-                </a>
-              ))}
-            </nav>
-
-            <div className="flex items-center gap-2 sm:gap-3">
-              <LanguageSwitcher />
-              <ThemeToggle />
-            </div>
-          </header>
-
-          <section className="hero-h flex flex-col justify-center pb-16 pt-10 sm:pb-24 sm:pt-12">
+          <section className="hero-h flex flex-col justify-center pb-16 pt-12 sm:pb-24 sm:pt-16">
             {profile.available && (
               <p className="mb-6 inline-flex w-fit max-w-full items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-sm text-muted sm:mb-8">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-kernel" aria-hidden="true" />
@@ -112,24 +287,50 @@ export default function Home() {
             <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:mt-4 sm:text-lg">
               {tr(profile.tagline, lang)}
             </p>
+
             {focus.length > 0 && (
-              <p className="mt-5 font-mono text-sm text-muted">{focus.join("  /  ")}</p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {focus.map((f) => (
+                  <li key={f}>
+                    <a
+                      href="#competences"
+                      className="inline-block rounded-full border border-line px-3.5 py-1.5 text-sm text-muted hover:border-accent hover:text-ink"
+                    >
+                      {f}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             )}
 
-            <div className="mt-8 flex flex-col gap-4 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
+            <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center">
               {hasProjects && (
                 <a
                   href="#projets"
-                  className="rounded-md bg-accent px-6 py-3 text-center font-medium text-onaccent hover:opacity-90"
+                  className="inline-flex items-center justify-center rounded-md bg-accent px-6 py-3 font-medium text-onaccent hover:opacity-90"
                 >
                   {t.seeProjects}
                 </a>
               )}
               <a
                 href={tr(profile.cv, lang)}
-                className="py-2 text-center font-medium underline decoration-line decoration-1 underline-offset-8 hover:decoration-accent sm:text-start"
+                download
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-line px-6 py-3 font-medium hover:border-accent"
               >
+                <DownloadIcon size={18} />
                 {t.downloadCv}
+              </a>
+            </div>
+
+            <div className="mt-8 flex items-center gap-3">
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={iconBtn}>
+                <GitHubIcon />
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={iconBtn}>
+                <LinkedInIcon />
+              </a>
+              <a href={`mailto:${profile.email}`} aria-label={t.emailAria} className={iconBtn}>
+                <MailIcon />
               </a>
             </div>
           </section>
@@ -145,69 +346,49 @@ export default function Home() {
 
       <main className="wrap">
         {hasProjects && (
-          <Section id="projets" title={t.nav.projects}>
-            <div className="divide-y divide-line">
+          <Section id="projets" title={t.nav.projects} intro={t.projectsIntro} wide>
+            <div className="grid gap-6 md:grid-cols-2">
               {projects.map((p, i) => {
-                const title = tr(p.title, lang);
+                const featured = featuredFirst && i === 0;
                 return (
-                  <article key={i} className="py-8 first:pt-0 last:pb-0 sm:py-10">
-                    {p.image && (
-                      <SafeImage
-                        src={p.image}
-                        alt={tr(p.imageAlt, lang) || `${t.preview} ${title}`}
-                        className="mb-5 aspect-[2/1] w-full rounded-md border border-line object-cover sm:mb-6"
-                      />
-                    )}
-                    <h3 className="font-display text-2xl leading-tight sm:text-3xl">{title}</h3>
-                    <p className="mt-3 max-w-prose leading-relaxed text-muted">{tr(p.summary, lang)}</p>
-
-                    {p.dataset && (
-                      <p className="mt-4 text-sm">
-                        <span className="text-muted">{t.dataset} : </span>
-                        {tr(p.dataset, lang)}
-                      </p>
-                    )}
-
-                    {p.results && p.results.length > 0 && (
-                      <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 font-mono text-sm">
-                        {p.results.map((r, j) => (
-                          <div key={j} className="flex gap-2">
-                            <dt className="text-muted">{tr(r.label, lang)}</dt>
-                            <dd className="font-medium">{tr(r.value, lang)}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    )}
-
-                    <p className="mt-4 font-mono text-sm text-muted">{p.stack.join(sep)}</p>
-
-                    {(p.github || p.demo) && (
-                      <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
-                        {p.github && <ExternalLink href={p.github}>{t.code}</ExternalLink>}
-                        {p.demo && <ExternalLink href={p.demo}>{t.demo}</ExternalLink>}
-                      </p>
-                    )}
-                  </article>
+                  <div key={i} data-reveal className={featured ? "md:col-span-2" : ""}>
+                    <ProjectCard p={p} featured={featured} lang={lang} t={t} />
+                  </div>
                 );
               })}
             </div>
-            <p className="mt-10 text-sm font-medium">
-              <ExternalLink href={profile.github}>{t.allRepos}</ExternalLink>
+            <p className="mt-10">
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className={btn}>
+                <GitHubIcon size={16} />
+                {t.allRepos}
+              </a>
             </p>
           </Section>
         )}
 
-        <Section id="competences" title={t.nav.skills}>
-          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            {skills.map((s, i) => (
-              <div key={i}>
-                <dt className="font-medium">{tr(s.group, lang)}</dt>
-                <dd className="mt-2 font-mono text-sm leading-relaxed text-muted">
-                  {s.items.map((item) => tr(item, lang)).join(sep)}
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <Section id="competences" title={t.nav.skills} intro={t.skillsIntro} wide>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {skills.map((s, i) => {
+              const last = skills.length % 2 === 1 && i === skills.length - 1;
+              return (
+                <div key={i} data-reveal className={last ? "sm:col-span-2" : ""}>
+                  <div className="h-full rounded-lg border border-line bg-surface p-5 sm:p-6">
+                    <h3 className="font-medium">{tr(s.group, lang)}</h3>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {s.items.map((item, j) => (
+                        <li
+                          key={j}
+                          className="rounded-md border border-line px-2.5 py-1 font-mono text-sm text-muted transition-colors hover:border-accent hover:text-ink"
+                        >
+                          {tr(item, lang)}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </Section>
 
         {events.length > 0 && (
@@ -222,9 +403,9 @@ export default function Home() {
           </div>
 
           <h3 className="mt-14 font-display text-2xl">{t.approachTitle}</h3>
-          <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {approach.map((a, i) => (
-              <li key={i} className="border-t border-line pt-4">
+              <li key={i} className="rounded-lg border border-line bg-surface p-5">
                 <p className="font-medium">{tr(a.title, lang)}</p>
                 <p className="mt-1 leading-relaxed text-muted">{tr(a.text, lang)}</p>
               </li>
@@ -258,16 +439,29 @@ export default function Home() {
           >
             {profile.email}
           </a>
-          <p className="mt-8 flex gap-6 text-sm font-medium">
-            <ExternalLink href={profile.github}>GitHub</ExternalLink>
-            <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
-          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <CopyEmail email={profile.email} t={t} />
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className={btn}>
+              <GitHubIcon size={16} />
+              GitHub
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={btn}>
+              <LinkedInIcon size={16} />
+              LinkedIn
+            </a>
+          </div>
         </Section>
       </main>
 
-      <footer className="wrap border-t border-line py-8 text-sm text-muted">
-        {name}{sep}{tr(profile.location, lang)}
+      <footer className="border-t border-line">
+        <div className="wrap flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-muted">
+          <span>{name}{sep}{tr(profile.location, lang)}</span>
+          <a href="#top" className="inline-flex items-center gap-2 hover:text-ink">
+            <ArrowUpIcon size={16} />
+            {t.backToTop}
+          </a>
+        </div>
       </footer>
-    </>
+    </div>
   );
 }
