@@ -86,7 +86,7 @@ export const ui = {
 export const profile = {
   name: "Hamit Ali Mahamat",
   nameAr: "حامد علي محمد", // affiché en petit sous le nom en FR et EN
-  // Photo : placez un fichier carré dans /public sous le nom photo.jpg (voir les conseils)
+  // Photo : fichier carré placé dans /public (ici public/profil.jpg)
   photo: "/profil.jpg",
   photoPosition: "center", // pour remonter le cadrage sur le visage : "center 20%"
   role: {
@@ -218,7 +218,7 @@ export const projects = [
     stack: ["Python", "PyTorch", "YOLO", "OpenCV"],
     github: null, // ex. "https://github.com/hamitalimahamat01/nom-du-depot"
     demo: null,   // ex. "https://huggingface.co/spaces/..."
-    image: "/projets/cacao.jpg",
+    image: "/projets/cacao.jpeg",
     imageAlt: {
       fr: "Détections de maladies sur des feuilles de cacao",
       en: "Disease detections on cocoa leaves",
@@ -240,7 +240,7 @@ export const projects = [
     stack: ["Python", "TensorFlow", "scikit-learn"],
     github: null,
     demo: null,
-    image: "/projets/radiographies.jpg",
+    image: "/projets/radiographies.jpeg",
     imageAlt: {
       fr: "Matrice de confusion et exemples de radiographies classées",
       en: "Confusion matrix and examples of classified radiographs",
@@ -262,7 +262,7 @@ export const projects = [
     stack: ["Python", "Tesseract", "FastAPI", "Docker"],
     github: null,
     demo: null,
-    image: "/projets/ocr.jpg",
+    image: "/projets/doc.jpeg",
     imageAlt: {
       fr: "Document scanné avec les champs extraits surlignés",
       en: "Scanned document with extracted fields highlighted",
@@ -272,17 +272,22 @@ export const projects = [
 ];
 
 /* ---------- Événements (photos dans public/evenements/) ---------- */
-// Liste vide = la section est masquée. Ajoutez ici vos VRAIS événements (hackathon, conférence, atelier...).
-// Modèle à copier, décommenter et adapter :
-//
-// {
-//   title: { fr: "Nom de l'événement", en: "Event name", ar: "اسم الفعالية" },
-//   date: { fr: "Mars 2026", en: "March 2026", ar: "مارس 2026" },
-//   place: { fr: "N'Djamena, Tchad", en: "N'Djamena, Chad", ar: "انجمينا، تشاد" },
-//   role: { fr: "Participant", en: "Participant", ar: "مشارك" },
-//   image: "/evenements/nom-du-fichier.jpg",
-// },
-export const events = [];
+// Liste vide ([]) = la section est masquée.
+// Pour ajouter un événement : copiez un bloc { ... }, collez-le DANS la liste ci-dessous
+// (entre les crochets), avec une virgule après l'accolade fermante.
+export const events = [
+  {
+    title: {
+      fr: "Journées Camerounaises de l'IA",
+      en: "Cameroonian AI Days",
+      ar: "الأيام الكاميرونية للذكاء الاصطناعي", // ⚠️ à faire relire
+    },
+    date: { fr: "Mars 2025", en: "March 2025", ar: "مارس 2025" }, // ⚠️ vérifiez la vraie date
+    place: { fr: "Yaoundé, Cameroun", en: "Yaoundé, Cameroon", ar: "ياوندي، الكاميرون" },
+    role: { fr: "Participant", en: "Participant", ar: "مشارك" },
+    image: "/evenements/test3.jpeg", // ⚠️ renommez le fichier (ex. journees-ia.jpeg) avant de publier
+  },
+];
 
 /* ---------- Compétences (adaptez à votre vrai niveau) ---------- */
 export const skills = [
